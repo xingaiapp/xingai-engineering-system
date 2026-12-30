@@ -1,28 +1,67 @@
 ---
-description: Require README version notes before pushing project changes
+description: Show local changes and check README version before any git push
 alwaysApply: true
 ---
 
-# Version + README Before Push
+# Show Local First + README Before Push
 
-Before pushing changes in any XingAI repo, check whether the work should update the project README version notes.
+When the user asks to push (or "push all" / deploy that includes push) in any XingAI repo:
 
-## Required Push Checklist
+## Gate 1 — Local preview vs authorization
 
-1. Inspect the staged diff before push.
-2. Classify the change size:
-   - `mini` — copy/docs only, tiny UI wording, config notes, small bug fix with no behavior change.
-   - `minor` — user-visible behavior, new feature, new workflow, API/schema/cache behavior, deployment behavior.
-   - `big` — product direction, architecture boundary, data model, auth, payment, legal, major UX/navigation.
-3. If the change is user-visible, operational, architectural, or deployment-related, update `README.md`:
-   - bump or confirm the visible version line if the repo has one,
-   - add a short current-version note,
-   - link any new docs/ADRs created by the change.
-4. If README does not need an update, explain why in the final response.
-5. Do not push until README/version status has been checked.
+**`push` / `push all` / `push now` / `just push` is the OK.** Do not ask for a second `go` / `yes` / `lgtm` after Xing already said push. That double confirm is forbidden.
+
+When Xing says **push** (or equivalent):
+
+1. Optionally one short line of what is shipping (repo + file count / version bump) **in the same turn**.
+2. Immediately run Gate 2 + Gate 3: commit → land on production branch → push. No waiting turn.
+
+When Xing has **not** said push yet (e.g. “check status”, “what’s dirty”, “ready to ship?”):
+
+1. Reply with a short local preview: repo + branch, file list + `git diff --stat`, intended commit message, README/version plan.
+2. Stop and wait for `push` / `go` / `yes` / `lgtm`.
+
+## Gate 2 — README version notes
+
+Before the actual push (after OK):
+
+1. Classify change size:
+ - `mini` — copy/docs only, tiny UI wording, config notes, small bug fix with no behavior change.
+ - `minor` — user-visible behavior, new feature, new workflow, API/schema/cache behavior, deployment behavior.
+ - `big` — product direction, architecture boundary, data model, auth, payment, legal, major UX/navigation.
+2. If user-visible, operational, architectural, or deployment-related, update `README.md`:
+ - bump or confirm the visible version line if the repo has one,
+ - add a short current-version note,
+ - link any new docs/ADRs created by the change.
+3. If README does not need an update, say why in the preview or final response.
+4. Do not push until README/version status has been checked.
+
+## Gate 3 — Push means public for production sites (required)
+
+When Xing says **push** / **push all** / **go** after preview for a **public product or marketing site**, the job is not done until **production can see it**.
+
+Applies to: `xingai-dot-app` (`xingai.app`), and any `*.xingai.app` product whose Production deploy tracks **`main`** (Vercel/Fly production from `main`).
+
+Default finish path after OK:
+
+1. Commit on the working branch if needed.
+2. **Land on `main`** — merge via PR (preferred when protected) or fast-forward / merge locally then push `main`. Do **not** stop at a feature-branch-only push that only creates a Preview deploy.
+3. Confirm Production deploy started (or that `main` is what Production tracks).
+4. Report the production URL, not only the Preview URL.
+
+Do **not**:
+
+- Treat “pushed feature branch + Preview Ready” as done for user-visible work on these sites.
+- Leave today’s shipping commits only on `feat/*` after the user said push/go for public changes.
+- Ask whether to merge to `main` when the user already said push/go for a public site — that merge is part of push.
+
+Exceptions (only when explicit):
+
+- User says `preview only` / `don't merge` / `PR only` / `keep on branch`.
+- Internal-only repos with no public Production (docs/skills) — push the default branch of that repo; no Vercel Production step required unless they asked to deploy.
 
 ## Examples
 
-- Renaming a homepage section across UI locales: `mini`, update README current-version notes.
-- Adding worker cache prewarming or stale-cache rules: `minor`, update README and ADR links.
-- Moving decision logic across services or changing auth: `big`, update README, ADR, and deployment docs.
+- Renaming "Trending" to "Starter Topics" without “push”: preview local diff → wait → then on `push`, commit and ship.
+- User says only `push` with dirty tree: **same turn** commit + push (and merge to `main` for public sites). Do not ask for another `go`.
+- User says `push` for Team page on `xingai-dot-app` while on `feat/*`: commit → **merge to `main`** → Production deploy → xingai.app updates. Feature-branch Preview alone is not enough.

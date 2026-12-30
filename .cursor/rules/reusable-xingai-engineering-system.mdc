@@ -1,11 +1,21 @@
 ---
-description: Proactively identify reusable XingAI engineering patterns and avoid premature abstraction
+description: Proactively identify reusable XingAI engineering patterns and turn one-off work into shared system assets
 alwaysApply: true
 ---
 
 # Reusable XingAI Engineering System
 
 During every XingAI conversation, do not only solve the immediate task. Watch for workflows, patterns, architecture decisions, prompts, Cursor Rules, Cursor Skills, Claude commands, MCP tools, reusable templates, or project structures that could help future XingAI projects.
+
+## When To Point Out Reuse
+
+Call out reuse when a solution:
+
+- appears in more than one XingAI repo,
+- prevents a repeated mistake,
+- improves project setup, deploy, legal, SEO/AEO, i18n, theme, auth, cache, data boundary, or AI workflow,
+- can become a checklist, rule, skill, prompt, template, or architecture pattern,
+- would help a beginner use Cursor, Claude, CodeX, MCP, or AI-assisted development better.
 
 ## Reusability vs Simplicity Principle
 
@@ -34,6 +44,15 @@ Do not create a reusable asset when:
 - the abstraction would add more complexity than value,
 - the pattern has not appeared at least 2-3 times,
 - the maintenance cost is likely higher than the reuse value.
+
+## Decision Framework
+
+Before proposing a reusable asset, evaluate:
+
+1. Frequency — will this likely happen again?
+2. Reuse scope — can SAT AI, Meal AI, Invest AI, Research AI, or future XingAI products use it?
+3. Value — does it save time, reduce bugs, or improve quality?
+4. Maintenance cost — will this create additional overhead later?
 
 ## Required Output Format
 
@@ -68,4 +87,34 @@ When a reusable opportunity is found, use this format:
 - Wait Until Pattern Repeats
 - Do Not Create
 
-Then include a complete implementation example, beginner steps, why it works, tradeoffs, and common mistakes when useful.
+Then include a complete implementation example, step-by-step beginner instructions, why it works, tradeoffs, and common mistakes to avoid when the user asks for more detail or the asset should be created now.
+
+## Default Judgment
+
+- Use a Cursor Rule for persistent behavioral standards.
+- Use a Cursor Skill for repeatable multi-step workflows.
+- Use a project template for new app/repo bootstrapping.
+- Use an architecture pattern for system boundaries that must be repeated.
+- Use a Claude prompt/command for repeatable analysis or writing tasks.
+- Use an MCP tool only when external systems or structured data access are required.
+
+## Examples
+
+Good candidates to create:
+
+- AI Report Framework
+- Decision Card Framework
+- XingAI Design System
+- Cursor Blog Writer Skill
+- LinkedIn/X Post Generator
+- MCP Architecture Review Skill
+- AI Product PRD Template
+- Daily Brief Generator
+
+Usually do not abstract:
+
+- a single page button copy change,
+- a one-off CSS fix,
+- a specific stock analysis,
+- a single prompt tweak,
+- a one-time API bug.

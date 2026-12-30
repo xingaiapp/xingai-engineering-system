@@ -29,7 +29,7 @@ Every shipped product surface must expose the **same nav destinations** across f
 | Surface | Mobile (`< lg` / ~576px) | Desktop (`lg+`) |
 |---------|--------------------------|-----------------|
 | **Top bar** | Sticky: menu · brand/title · **language + theme** (profile if applicable) | Sticky top bar; same controls visible or reachable |
-| **Side menu** | **Sheet/drawer** from hamburger; full nav + settings fallback | **Same sheet** from menu **or** persistent sidebar — repo must pick one and stay consistent |
+| **Side menu** | **Sheet/drawer** from hamburger; full nav + settings fallback | **Fixed** left menu + **mid-edge open/close**; closed = icon rail; **right content shifts** so the whole menu stays visible (see project-init `desktop-sidebar.md`) |
 | **Footer bar** | **Fixed bottom tab bar** for primary destinations (`lg:hidden`) | No bottom tab bar |
 | **Footer links** | Legal + help in drawer footer and/or page footer | Same legal links in site footer |
 
